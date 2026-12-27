@@ -11,6 +11,7 @@
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
+        "@webmcp/shared": "workspace:*",
         "cors": "^2.8.6",
         "express": "^5.3.0",
         "reflect-metadata": "^0.2.2",

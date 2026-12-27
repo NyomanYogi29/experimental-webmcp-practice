@@ -24,17 +24,17 @@ Tujuan: Satu sumber kebenaran (*single source of truth*) untuk tipe data, enum, 
   - [x] `CategoryBreakdown` (`category`, `total`, `count`)
   - [x] `MonthlySummary` (`month`, `totalSpent`, `transactionCount`, `budgetLimit`, `remainingBudget`, `usagePercent`, `isOverBudget`, `byCategory`)
   - [x] `ApiError` (`VALIDATION_ERROR` | `EXPENSE_NOT_FOUND` | `INTERNAL_ERROR`)
-- [ ] **1.3 Definisikan DTO & kontrak request/response (`packages/shared/src/contracts.ts`)**
-  - [ ] `CreateExpenseInput`, `ListExpensesQuery`, `SetBudgetInput`
-  - [ ] Response wrappers (`ListExpensesResponse`, `ExpenseResponse`, `DeleteExpenseResponse`, `SummaryResponse`, `BudgetResponse`, `ResetDemoResponse`)
-- [ ] **1.4 Definisikan validator & helper tanggal (`packages/shared/src/validation.ts`)**
-  - [ ] Validasi `title` (trim, 1..100 karakter), `amount` (integer > 0), `category` (enum), `date` (`YYYY-MM-DD`), `notes` (maks 250 karakter).
-  - [ ] Validasi `month` (`YYYY-MM`, bulan `01..12`) dan `limit` (integer >= 0).
-  - [ ] Helper `getTodayDateString()` & `getCurrentMonthString()`.
-- [ ] **1.5 Export & link ke workspace**
-  - [ ] Buat barrel export `packages/shared/src/index.ts`.
-  - [ ] Tambahkan `"@webmcp/shared": "workspace:*"` di `apps/backend/package.json` dan `apps/frontend/package.json`.
-  - [ ] Jalankan `pnpm install` dan `pnpm --filter @webmcp/shared build` dari root.
+- [x] **1.3 Definisikan DTO & kontrak request/response (`packages/shared/src/contracts.ts`)**
+  - [x] `CreateExpenseInput`, `ListExpensesQuery`, `SetBudgetInput`
+  - [x] Response wrappers (`ListExpensesResponse`, `ExpenseResponse`, `DeleteExpenseResponse`, `SummaryResponse`, `BudgetResponse`, `ResetDemoResponse`)
+- [x] **1.4 Definisikan validator & helper tanggal (`packages/shared/src/validation.ts`)**
+  - [x] Validasi `title` (trim, 1..100 karakter), `amount` (integer > 0), `category` (enum), `date` (`YYYY-MM-DD`), `notes` (maks 250 karakter).
+  - [x] Validasi `month` (`YYYY-MM`, bulan `01..12`) dan `limit` (integer >= 0).
+  - [x] Helper `getTodayDateString()` & `getCurrentMonthString()`.
+- [x] **1.5 Export & link ke workspace**
+  - [x] Buat barrel export `packages/shared/src/index.ts`.
+  - [x] Tambahkan `"@webmcp/shared": "workspace:*"` di `apps/backend/package.json` dan `apps/frontend/package.json`.
+  - [x] Jalankan `pnpm install` dan `pnpm --filter @webmcp/shared build` dari root.
 
 ---
 
