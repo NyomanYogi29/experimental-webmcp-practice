@@ -96,9 +96,11 @@ Tujuan: REST API in-memory lengkap sesuai kontrak PRD Bagian B.2 dengan **Interf
 
 Tujuan: UI CatatUang yang berjalan **100% normal tanpa WebMCP**, lalu diperkaya integrasi WebMCP yang memakai shared service/store yang sama.
 
-- [ ] **3.1 Konfigurasi env & API client (`apps/frontend/src/lib/services/`)**
-  - [ ] Tambahkan `PUBLIC_API_BASE_URL=http://localhost:3000` di `apps/frontend/.env.example` dan `.env`.
-  - [ ] Buat `expenseService.ts`: wrapper `fetch` bertipe (`@webmcp/shared`) untuk semua endpoint backend + parsing error `ApiError`.
+- [x] **3.1 Konfigurasi env & API client (`apps/frontend/src/lib/config/`, `utils/`, `services/`)**
+  - [x] Tambahkan `PUBLIC_API_BASE_URL=http://localhost:3000` di `apps/frontend/.env.example` dan `.env`.
+  - [x] Buat `src/lib/config/index.ts` membaca `$app/env/public` dengan fallback `http://localhost:3000`.
+  - [x] Install `axios` dan buat `src/lib/utils/axios.ts` (`apiClient`, helper `api.{get,post,put,patch,delete}<T>`, dan `extractApiError`).
+  - [x] Buat `src/lib/services/expenseService.ts`: wrapper `axios` bertipe (`@webmcp/shared`) untuk semua endpoint backend.
 - [ ] **3.2 Reactive store Svelte 5 (`apps/frontend/src/lib/stores/`)**
   - [ ] Buat `expenseStore.svelte.ts`: menyimpan `items`, `summary`, `selectedMonth`, `selectedCategory`, `loading`, `error`.
   - [ ] Action terpusat (dipakai UI **dan** WebMCP): `loadMonth()`, `addExpense(input, { source })`, `deleteExpense(id, { source })`, `setBudgetLimit(month, limit, { source })`, `resetDemo()`.
