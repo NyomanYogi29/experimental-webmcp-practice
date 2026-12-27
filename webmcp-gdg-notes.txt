@@ -1,0 +1,57 @@
+Presenter: Sandhika Galih
+
+Intro to WebMCP: Building Website That AI Agents Understand
+
+Apa itu WebMCP?
+
+Sifatnya masih experimental
+
+Kenapa kita harus tau minimal tentang WebMCP sebagai webdev?
+
+Website yang sering dikunjungi dan yang sudah publish memiliki pengunjung baru disebut AI, tidak hany manusia biasa.
+
+AI sebelumnya bisa membalas chat, membuat gambar, membantu dalam proses menulis kode. Dan saat ini AI sudah bisa bekerja sendiri.
+
+AI agent bisa berjalan ke website kita menggunakan gemini in chrome (misal gemini). Kalau Claude, maka menggunakan Claude in browser/chrome. Apabila chatgpt, maka menggunakan chatgpt agent. Atau apabila tidak memungkinkan, maka mereka akan membuat skrip sendiri.
+
+Menurut data, pada tahun 2025. Ada peningkatan trafik ke website yang ada hingga 7.851% peningkatan karena AI agent juga ikut berkunjung.
+
+Apa saja yang mereka lakukan? Misalnya listing produk dari suatu website ecommerce.
+
+Masalahnya adalah, apakah website kita sudah siap untuk menerima 'tamu' ini? Karena apabila belum siap, maka dia akan bebas melakukan apa saja terhadap website kita, namun apabila kita sudah menyediakan tempatnya, maka gerakan mereka bisa di kontrol.
+
+Cara agent membuka website:
+1. Melakukan screenshot halaman, dan menyimpan nya (misalnya mengambil lebih dari 1 screenshot)
+2. Lalu menebak, apakah ini button, input atau bukan? JIka benar button, maka dia akan klik, dan akan mengscreenshot aksi yang terjadi.
+3. Agent akan melakukannya hingga tujuannya tercapai, atau agentnya justru yang tersesat, hingga tokennya habis sendiri.
+
+Akibatnya:
+1. Lambat
+2. Mahal
+3. Prone to error (agent cenderung 'menyerah', atau melakukan endless loop)
+
+Pertanyannya: Kenapa nggak bikin MCP server aja?
+
+Apa itu MCP? 
+
+Ini memungkinkan website kita bisa konek ke banyak servis tergantung kita yang mengatur nya nanti bagaimana kita membuatnya.
+
+Masing masing MCP/pipa koneksi memiliki masing masing authentication sistemnya sendiri.
+
+Masalahnya: Siapa yang mau menginstall MCP untuk tiap website yang ada?
+
+Satu solusi pelengkap nya adalah WebMCP, "Bikin supaya warung memiliki daftar menu, menu nya ada apa aja, harganya berapa, cara bayarnya gimana"
+
+Cara kerja WebMCP:
+1. Buat website, lalu daftarkan tools
+2. Browser nya menunjukkan nya ke agent
+3. Agent memanggil function yang diperlukan, dan kita tetap pegang kendali.
+
+Gunakan ekstensi di chrome bernama "WebMCP"
+
+Seberapa besar effort untuk migrasi atau menambahkan WebMCP ke website yang sudah ada? Apakah kita harus bikin ulang logic API-nya, atau cukup "membungkus" service/function frontend yang sudah jalan?
+Gimana best practice menentukan granularity (detail) tools yang didaftarkan? Lebih baik banyak tool kecil
+
+Kemarin SEO, sekarang GEO 
+
+Let's make a new project about WebMCP
