@@ -61,34 +61,34 @@ Tujuan: REST API in-memory lengkap sesuai kontrak PRD Bagian B.2 dengan **Interf
   - [x] `seedData.ts`: 6 transaksi sampel dinamis di bulan berjalan (`food`, `transport`, `bills`, `shopping`, `entertainment`) + 1 budget awal (`1500000`).
   - [x] `MemoryStore.ts`: singleton backing store (`Map<string, Expense>` & `Map<string, BudgetConfig>`) dengan `reset()`.
   - [x] `SystemClock.ts` & `RandomIdGenerator.ts` (`exp_` + 8 karakter awal UUID).
-- [ ] **2.4 Implementasi service / use-case (`apps/backend/src/services/`)**
-  - [ ] `ExpenseService.ts` (`listExpenses`, `createExpense`, `deleteExpense`) — inject `ExpenseReader`, `ExpenseWriter`, `Clock`, `IdGenerator`.
-  - [ ] `SummaryService.ts` (`getMonthlySummary`, `setBudgetLimit`) — inject `ExpenseReader`, `BudgetStore`, `Clock`.
-  - [ ] Pastikan aturan bisnis PRD terpenuhi:
-    - [ ] Default `date` = hari ini jika tidak dikirim.
-    - [ ] Urutan `listExpenses`: `date` desc, lalu `createdAt` desc.
-    - [ ] Perhitungan `remainingBudget`, `usagePercent` (1 desimal), `isOverBudget`, dan `byCategory`.
-    - [ ] `budgetLimit: null` jika belum diatur (atau `0` = reset tanpa batas).
-- [ ] **2.5 Registrasi DI container (`apps/backend/src/container.ts`)**
-  - [ ] Daftarkan 1 instance `InMemoryExpenseStore` untuk token `ExpenseReader`, `ExpenseWriter`, `BudgetStore`, dan `DemoResettable` (shared state in-memory).
-  - [ ] Daftarkan `Clock` dan `IdGenerator`.
-- [ ] **2.6 Buat Express routes & error handling (`apps/backend/src/routes/` & `app.ts`)**
-  - [ ] Pisahkan `createApp()` di `src/app.ts` dari `app.listen()` di `src/index.ts`.
-  - [ ] Middleware CORS (dari `FRONTEND_ORIGIN`), `express.json()`, dan central error handler format `ApiError`.
-  - [ ] `GET /api/health` *(sudah ada)*
-  - [ ] `GET /api/expenses` (query: `month?`, `category?`, `limit?`)
-  - [ ] `POST /api/expenses` (validasi → `201`)
-  - [ ] `DELETE /api/expenses/:id` (`404 EXPENSE_NOT_FOUND` jika tidak ada)
-  - [ ] `GET /api/summary` (query: `month?`)
-  - [ ] `PUT /api/budget` (validasi → `200`)
-  - [ ] `POST /api/dev/reset` (reset ke seed data awal)
-- [ ] **2.7 Unit test backend (tanpa Express / DB)**
-  - [ ] Uji `ExpenseService` & `SummaryService` memakai fake/stub kecil via interface (`container.createChildContainer()` atau `new Service(fake...)`).
-  - [ ] Cover happy path & edge case dari PRD B.1 (validasi gagal, tanggal default, ID tidak ditemukan, over-budget, budget belum diatur, filter kosong).
-- [ ] **2.8 Verifikasi backend**
-  - [ ] `pnpm --filter @webmcp/backend typecheck`
-  - [ ] `pnpm --filter @webmcp/backend build`
-  - [ ] Uji semua endpoint dengan `curl` / REST client.
+- [x] **2.4 Implementasi service / use-case & error (`src/service/` & `src/errors/`)**
+  - [x] `AppError.ts` (`statusCode`, `code`, `message`, `details?`) untuk error domain (`VALIDATION_ERROR`, `EXPENSE_NOT_FOUND`).
+  - [x] `IListExpensesService` / `ListExpensesService`
+  - [x] `ICreateExpenseService` / `CreateExpenseService` (default `date` = hari ini via `IClock`)
+  - [x] `IDeleteExpenseService` / `DeleteExpenseService` (`AppError` 404 jika tidak ada)
+  - [x] `IGetMonthlySummaryService` / `GetMonthlySummaryService` (`limit: 0` → `null`, `byCategory` `count > 0` urut `total` desc, `usagePercent` 1 desimal)
+  - [x] `ISetBudgetLimitService` / `SetBudgetLimitService`
+  - [x] `IResetDemoService` / `ResetDemoService`
+- [x] **2.5 Registrasi DI container (`apps/backend/src/container.ts`)**
+  - [x] Daftarkan `Clock`, `IdGenerator`, `MemoryStore` (singleton), 7 repository, dan 6 service di `tsyringe`.
+- [x] **2.6 Buat Express controllers, routes & error handling (`src/controller/`, `src/routes/`, `src/middleware/`, `src/app.ts`)**
+  - [x] Pisahkan `createApp()` di `src/app.ts` dari `app.listen()` di `src/index.ts`.
+  - [x] Middleware CORS (dari `FRONTEND_ORIGIN`), `express.json()`, handler 404 route, dan central error handler format `ApiError` (`AppError`, malformed JSON `400`, fallback `500`).
+  - [x] `GET /api/health`
+  - [x] `GET /api/expenses` (query: `month?`, `category?`, `limit?`)
+  - [x] `POST /api/expenses` (validasi → `201`)
+  - [x] `DELETE /api/expenses/:id` (`404 EXPENSE_NOT_FOUND` jika tidak ada)
+  - [x] `GET /api/summary` (query: `month?`)
+  - [x] `PUT /api/budget` (validasi → `200`)
+  - [x] `POST /api/dev/reset` (reset ke seed data awal)
+- [x] **2.7 Unit test backend (Vitest, tanpa Express / DB)**
+  - [x] Uji seluruh service (`CreateExpenseService`, `ListExpensesService`, `DeleteExpenseService`, `GetMonthlySummaryService`, `SetBudgetLimitService`, `ResetDemoService`) memakai fake/stub via interface & `container.createChildContainer()`.
+  - [x] Cover happy path & edge case dari PRD B.1 (validasi gagal, tanggal default, ID tidak ditemukan, over-budget, budget belum diatur/`0`, filter kosong).
+- [x] **2.8 Verifikasi backend**
+  - [x] `pnpm --filter @webmcp/backend typecheck`
+  - [x] `pnpm --filter @webmcp/backend build`
+  - [x] `pnpm --filter @webmcp/backend test` (12/12 passed)
+  - [x] Uji semua endpoint dengan `curl` (11/11 skenario status & JSON payload sesuai kontrak).
 
 ---
 
