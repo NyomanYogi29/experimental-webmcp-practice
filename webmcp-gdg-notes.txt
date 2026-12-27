@@ -1,5 +1,65 @@
 Presenter: Sandhika Galih
 
+Intro to WebMCP: Building Websites That AI Agents Understand
+
+What is WebMCP?
+
+It is still experimental.
+
+Why should we at least know about WebMCP as web developers?
+
+Frequently visited, published websites now have a new kind of visitor called AI—not just regular humans.
+
+Previously, AI could reply to chats, generate images, and help write code. Now AI can work autonomously.
+
+AI agents can visit our websites using Gemini in Chrome (for example, Gemini). With Claude, it uses Claude in browser/Chrome. With ChatGPT, it uses the ChatGPT agent. If none of those are possible, they will write their own scripts.
+
+According to data, in 2025, website traffic increased by up to 7,851% because AI agents are visiting too.
+
+What do they do? For example, listing products from an e-commerce website.
+
+The problem is: are our websites ready to receive these "guests"? If not, they can do whatever they want on our website; whereas if we provide the right interface for them, their actions can be controlled.
+
+How agents currently browse websites:
+1. Take screenshots of the page and save them (often more than 1 screenshot).
+2. Guess whether an element is a button, input, or something else. If it is a button, click it, then take another screenshot of what happens.
+3. Repeat until the goal is achieved, or until the agent gets lost and runs out of tokens.
+
+The consequences:
+1. Slow
+2. Expensive
+3. Error-prone (agents tend to "give up" or get stuck in endless loops)
+
+The question: Why not just build an MCP server?
+
+What is MCP?
+
+It allows our website to connect to many services depending on how we set it up and build it.
+
+Each MCP/connection pipe has its own authentication system.
+
+The problem: Who wants to install an MCP server for every single website out there?
+
+One complementary solution is WebMCP: "Make a food stall have a menu—what dishes are available, how much they cost, and how to pay."
+
+How WebMCP works:
+1. Build the website, then register tools.
+2. The browser exposes those tools to the agent.
+3. The agent calls the functions it needs, while we stay in control.
+
+Use the Chrome extension named "WebMCP".
+
+How much effort does it take to migrate or add WebMCP to an existing website? Do we have to rebuild our API logic, or is it enough to "wrap" existing working frontend services/functions?
+What is the best practice for determining the granularity (level of detail) of registered tools? It is better to have many small tools.
+
+Yesterday it was SEO; now it is GEO.
+
+Let's make a new project about WebMCP.
+
+========================================================
+
+Presenter: Sandhika Galih
+
 Intro to WebMCP: Building Website That AI Agents Understand
 
 Apa itu WebMCP?
