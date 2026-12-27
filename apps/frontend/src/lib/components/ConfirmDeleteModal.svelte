@@ -5,10 +5,11 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { confirmStore } from '#lib/stores/confirmStore.svelte.js';
 	import { CATEGORY_LABELS, formatCurrency, formatDisplayDate } from '#lib/utils/format.js';
+
+	const expense = $derived(confirmStore.pending?.expense ?? null);
 </script>
 
-{#if confirmStore.pending}
-	{@const expense = confirmStore.pending.expense}
+{#if expense}
 	<div
 		class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]"
 		role="dialog"

@@ -43,7 +43,7 @@
 				id="filter-category"
 				value={selectedCategory}
 				onchange={handleCategoryChange}
-				class="h-8 rounded-md border border-input bg-background px-2.5 text-xs text-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
+				class="h-8 rounded-md border border-input bg-background py-0 pr-8 pl-2.5 text-xs leading-none text-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
 			>
 				<option value="all">All Categories</option>
 				{#each EXPENSE_CATEGORIES as cat (cat)}

@@ -74,7 +74,13 @@
 		<Card.Description>Record a new personal expense (amount in IDR).</Card.Description>
 	</Card.Header>
 	<Card.Content>
-		<form onsubmit={handleSubmit} class="space-y-4" novalidate>
+		<form
+			onsubmit={handleSubmit}
+			class="space-y-4"
+			novalidate
+			toolname="add_expense_form"
+			tooldescription="Fill out the new expense form in CatatUang so the user can review and submit it."
+		>
 			{#if formError}
 				<div class="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
 					{formError}
@@ -92,6 +98,7 @@
 						bind:value={title}
 						required
 						aria-invalid={Boolean(fieldErrors.title)}
+						toolparamdescription="Short expense description (1-100 characters), e.g. 'Iced coffee'."
 					/>
 					{#if fieldErrors.title}
 						<p class="text-xs text-destructive">{fieldErrors.title}</p>
@@ -111,6 +118,7 @@
 						required
 						class="tabular-nums"
 						aria-invalid={Boolean(fieldErrors.amount)}
+						toolparamdescription="Expense amount in Indonesian Rupiah (positive integer, e.g. 28000)."
 					/>
 					{#if fieldErrors.amount}
 						<p class="text-xs text-destructive">{fieldErrors.amount}</p>
@@ -124,7 +132,8 @@
 						name="category"
 						bind:value={category}
 						required
-						class="h-8 w-full rounded-md border border-input bg-input/20 px-2.5 text-sm text-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+						toolparamdescription="Expense category: food, transport, bills, shopping, entertainment, or other."
+						class="h-8 w-full rounded-md border border-input bg-input/20 py-0 pr-8 pl-2.5 text-sm leading-none text-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
 					>
 						{#each EXPENSE_CATEGORIES as cat (cat)}
 							<option value={cat}>{CATEGORY_LABELS[cat]}</option>
@@ -145,6 +154,7 @@
 						type="date"
 						bind:value={date}
 						aria-invalid={Boolean(fieldErrors.date)}
+						toolparamdescription="Optional expense date in YYYY-MM-DD format."
 					/>
 					{#if fieldErrors.date}
 						<p class="text-xs text-destructive">{fieldErrors.date}</p>
@@ -160,6 +170,7 @@
 						placeholder="Optional extra note"
 						bind:value={notes}
 						aria-invalid={Boolean(fieldErrors.notes)}
+						toolparamdescription="Optional extra note (max 250 characters)."
 					/>
 					{#if fieldErrors.notes}
 						<p class="text-xs text-destructive">{fieldErrors.notes}</p>

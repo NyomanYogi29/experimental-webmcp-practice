@@ -7,12 +7,17 @@
 	import HeaderBar from '#lib/components/HeaderBar.svelte';
 	import SummaryCards from '#lib/components/SummaryCards.svelte';
 	import ToastContainer from '#lib/components/ToastContainer.svelte';
+	import WebMcpDebugDrawer from '#lib/components/WebMcpDebugDrawer.svelte';
 	import { confirmStore } from '#lib/stores/confirmStore.svelte.js';
 	import { expenseStore } from '#lib/stores/expenseStore.svelte.js';
-	import { toastStore } from '#lib/stores/toastStore.svelte.js';
+	import { webmcpRegistry } from '#lib/webmcp/registry.svelte.js';
+
+	let debugOpen = $state(false);
 
 	onMount(() => {
 		void expenseStore.loadMonth();
+		const unregister = webmcpRegistry.register();
+		return unregister;
 	});
 
 	async function handleAddExpense(input: CreateExpenseInput): Promise<void> {
@@ -36,21 +41,14 @@
 	function handleCategoryChange(category: ExpenseCategory | 'all'): void {
 		void expenseStore.setCategoryFilter(category);
 	}
-
-	function handleToggleDebug(): void {
-		toastStore.show('WebMCP Debug Panel will be enabled in Phase 3.6–3.7.', {
-			variant: 'info',
-			source: 'user'
-		});
-	}
 </script>
 
 <div class="min-h-svh bg-background">
 	<HeaderBar
 		selectedMonth={expenseStore.selectedMonth}
-		webmcpStatus="fallback"
+		webmcpStatus={webmcpRegistry.status}
 		onMonthChange={handleMonthChange}
-		onToggleDebug={handleToggleDebug}
+		onToggleDebug={() => (debugOpen = !debugOpen)}
 	/>
 
 	<main class="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6">
@@ -78,5 +76,6 @@
 	</main>
 </div>
 
+<WebMcpDebugDrawer open={debugOpen} onClose={() => (debugOpen = false)} />
 <ConfirmDeleteModal />
 <ToastContainer />
