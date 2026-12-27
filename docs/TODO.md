@@ -42,22 +42,25 @@ Tujuan: Satu sumber kebenaran (*single source of truth*) untuk tipe data, enum, 
 
 Tujuan: REST API in-memory lengkap sesuai kontrak PRD Bagian B.2 dengan **Interface Segregation Principle (ISP)** agar mudah di-unit-test tanpa Express/container global.
 
-- [ ] **2.1 Rapikan fondasi backend**
-  - [ ] Hapus/perbaiki file WIP `apps/backend/src/decorator/Controller.ts` (atau pakai `express.Router()` biasa agar cepat fokus ke WebMCP).
-  - [ ] Pastikan `import "reflect-metadata";` tetap di baris paling atas `apps/backend/src/index.ts`.
-  - [ ] Konfigurasi env sederhana: `PORT` (default `3000`) dan `FRONTEND_ORIGIN` (default `http://localhost:5173`).
-  - [ ] Buat `apps/backend/src/config/tokens.ts` berisi `Symbol` token untuk DI (`TOKENS.ExpenseReader`, `TOKENS.ExpenseWriter`, `TOKENS.BudgetStore`, `TOKENS.DemoResettable`, `TOKENS.Clock`, `TOKENS.IdGenerator`).
-- [ ] **2.2 Definisikan interface kecil (ISP) (`apps/backend/src/domain/interfaces.ts`)**
-  - [ ] `ExpenseReader`: `list(filter?)`, `findById(id)`
-  - [ ] `ExpenseWriter`: `create(expense)`, `deleteById(id)`
-  - [ ] `BudgetStore`: `get(month)`, `set(month, limit, updatedAt)`
-  - [ ] `DemoResettable`: `reset()`
-  - [ ] `Clock`: `now(): Date`
-  - [ ] `IdGenerator`: `generate(): string`
-- [ ] **2.3 Implementasi in-memory store & seed data (`apps/backend/src/infrastructure/`)**
-  - [ ] `seedData.ts`: 5–6 transaksi sampel di bulan berjalan (`food`, `transport`, `bills`, `shopping`, `entertainment`) + 1 budget awal (`1500000`).
-  - [ ] `InMemoryExpenseStore.ts`: implementasi `ExpenseReader`, `ExpenseWriter`, `BudgetStore`, `DemoResettable`.
-  - [ ] `SystemClock.ts` & `RandomIdGenerator.ts` (implementasi default untuk runtime).
+- [x] **2.1 Rapikan fondasi backend**
+  - [x] Bersihkan file WIP `apps/backend/src/decorator/Controller.ts` (gunakan `express.Router()` biasa agar cepat fokus ke WebMCP).
+  - [x] Pastikan `import "reflect-metadata";` tetap di baris paling atas `apps/backend/src/index.ts`.
+  - [x] Konfigurasi env sederhana di `src/config/env.ts`: `PORT` (default `3000`) dan `FRONTEND_ORIGIN` (default `http://localhost:5173`).
+  - [x] Buat `apps/backend/src/config/tokens.ts` berisi `Symbol` token untuk DI (`TOKENS` untuk repository, service, `Clock`, `IdGenerator`, dan `MemoryStore`).
+  - *(Konvensi disepakati: layer-first `src/{controller,service,repository}/{expense,budget,summary,demo}/`, interface ber-prefix `I` + single-action class dengan method `execute()`.)*
+- [x] **2.2 Definisikan interface & class repository ISP (`src/repository/`)**
+  - [x] `IListExpensesRepository` / `ListExpensesRepository`
+  - [x] `IFindExpenseByIdRepository` / `FindExpenseByIdRepository`
+  - [x] `ICreateExpenseRepository` / `CreateExpenseRepository`
+  - [x] `IDeleteExpenseRepository` / `DeleteExpenseRepository`
+  - [x] `IGetBudgetRepository` / `GetBudgetRepository`
+  - [x] `ISetBudgetRepository` / `SetBudgetRepository`
+  - [x] `IResetDemoRepository` / `ResetDemoRepository`
+  - [x] `infrastructure/`: `IClock` / `SystemClock`, `IIdGenerator` / `RandomIdGenerator`
+- [x] **2.3 Implementasi in-memory store & seed data (`src/infrastructure/`)**
+  - [x] `seedData.ts`: 6 transaksi sampel dinamis di bulan berjalan (`food`, `transport`, `bills`, `shopping`, `entertainment`) + 1 budget awal (`1500000`).
+  - [x] `MemoryStore.ts`: singleton backing store (`Map<string, Expense>` & `Map<string, BudgetConfig>`) dengan `reset()`.
+  - [x] `SystemClock.ts` & `RandomIdGenerator.ts` (`exp_` + 8 karakter awal UUID).
 - [ ] **2.4 Implementasi service / use-case (`apps/backend/src/services/`)**
   - [ ] `ExpenseService.ts` (`listExpenses`, `createExpense`, `deleteExpense`) — inject `ExpenseReader`, `ExpenseWriter`, `Clock`, `IdGenerator`.
   - [ ] `SummaryService.ts` (`getMonthlySummary`, `setBudgetLimit`) — inject `ExpenseReader`, `BudgetStore`, `Clock`.
