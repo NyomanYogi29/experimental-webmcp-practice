@@ -1,11 +1,16 @@
 {
     "extends": "../../tsconfig.base.json",
     "compilerOptions": {
-        "target": "es2022",
+        "target": "esnext",
+        "paths": {
+            "@/*": ["./src/*"],
+        },
         "types": ["node", "express"],
         "module": "nodenext",
         "moduleResolution": "nodenext",
-        "sourceMap": true
+        "sourceMap": true,
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true
     },
     "include": ["src/**/*.ts"]
 }

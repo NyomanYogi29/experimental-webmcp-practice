@@ -4,19 +4,22 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "tsx watch src/index.ts",
+        "dev": "tsc -p tsconfig.build.json && concurrently -k -n tsc,node -c blue,green \"tsc -p tsconfig.build.json --watch --preserveWatchOutput\" \"node --watch dist/index.js\"",
         "build": "tsc -p tsconfig.build.json",
+        "clean": "rm -rf dist",
         "start": "node dist/index.js",
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
         "cors": "^2.8.6",
-        "express": "^5.3.0"
+        "express": "^5.3.0",
+        "reflect-metadata": "^0.2.2",
+        "tsyringe": "^4.10.0"
     },
     "devDependencies": {
         "@types/cors": "^2.8.19",
         "@types/express": "^5.0.6",
         "@types/node": "^24.19.5",
-        "tsx": "^4.23.16"
+        "concurrently": "^10.1.0"
     }
 }
