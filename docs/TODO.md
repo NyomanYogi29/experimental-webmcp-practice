@@ -101,21 +101,21 @@ Tujuan: UI CatatUang yang berjalan **100% normal tanpa WebMCP**, lalu diperkaya 
   - [x] Buat `src/lib/config/index.ts` membaca `$app/env/public` dengan fallback `http://localhost:3000`.
   - [x] Install `axios` dan buat `src/lib/utils/axios.ts` (`apiClient`, helper `api.{get,post,put,patch,delete}<T>`, dan `extractApiError`).
   - [x] Buat `src/lib/services/expenseService.ts`: wrapper `axios` bertipe (`@webmcp/shared`) untuk semua endpoint backend.
-- [ ] **3.2 Reactive store Svelte 5 (`apps/frontend/src/lib/stores/`)**
-  - [ ] Buat `expenseStore.svelte.ts`: menyimpan `items`, `summary`, `selectedMonth`, `selectedCategory`, `loading`, `error`.
-  - [ ] Action terpusat (dipakai UI **dan** WebMCP): `loadMonth()`, `addExpense(input, { source })`, `deleteExpense(id, { source })`, `setBudgetLimit(month, limit, { source })`, `resetDemo()`.
-  - [ ] Buat `toastStore.svelte.ts`: notifikasi toast dengan badge **`AI Agent`** saat mutasi berasal dari `source: 'agent'`.
-  - [ ] Buat `confirmStore.svelte.ts`: Promise-based confirmation state (`requestDeleteConfirmation(expense): Promise<boolean>`) untuk modal hapus.
-- [ ] **3.3 Komponen UI utama (`apps/frontend/src/lib/components/`)**
-  - [ ] `HeaderBar.svelte`: judul CatatUang, pemilih bulan (`YYYY-MM`), badge status `WebMCP: Active / Fallback`, tombol **Debug WebMCP**.
-  - [ ] `SummaryCards.svelte`: total pengeluaran, batas budget (dengan tombol Edit inline), sisa budget, progress bar (ubah merah saat `isOverBudget`), dan breakdown per kategori.
-  - [ ] `AddExpenseForm.svelte`: form tambah pengeluaran (`title`, `amount`, `category`, `date`, `notes`) + validasi error inline + **tanpa** kehilangan input saat API gagal.
-  - [ ] `ExpenseList.svelte`: dropdown filter kategori, jumlah transaksi, tabel/list transaksi (terurut terbaru), tombol Hapus, dan empty state.
-  - [ ] `ConfirmDeleteModal.svelte`: modal konfirmasi menampilkan judul, nominal (format IDR), dan tanggal sebelum hapus.
-  - [ ] `ToastContainer.svelte`: daftar toast feedback.
-- [ ] **3.4 Rakit halaman utama (`apps/frontend/src/routes/+page.svelte`)**
-  - [ ] Muat data awal saat mount dan sinkronkan seluruh komponen dengan `expenseStore`.
-  - [ ] Pastikan aplikasi tetap 100% berfungsi normal di browser biasa sebelum WebMCP diaktifkan.
+- [x] **3.2 Reactive store Svelte 5 (`apps/frontend/src/lib/stores/`)**
+  - [x] Buat `expenseStore.svelte.ts`: menyimpan `items`, `summary`, `selectedMonth`, `selectedCategory`, `loading`, `error`.
+  - [x] Action terpusat (dipakai UI **dan** WebMCP): `loadMonth()`, `addExpense(input, { source })`, `deleteExpense(id, { source })`, `setBudgetLimit(month, limit, { source })`, `resetDemo()`.
+  - [x] Buat `toastStore.svelte.ts`: notifikasi toast dengan badge **`AI Agent`** saat mutasi berasal dari `source: 'agent'`.
+  - [x] Buat `confirmStore.svelte.ts`: Promise-based confirmation state (`requestDeleteConfirmation(expense): Promise<boolean>`) untuk modal hapus.
+- [x] **3.3 Komponen UI utama (`apps/frontend/src/lib/components/`)**
+  - [x] `HeaderBar.svelte`: judul CatatUang, pemilih bulan (`YYYY-MM`), badge status `WebMCP: Active / Fallback`, tombol **Debug WebMCP**.
+  - [x] `SummaryCards.svelte`: total pengeluaran, batas budget (dengan tombol Edit inline), sisa budget, progress bar (ubah merah saat `isOverBudget`), dan breakdown per kategori.
+  - [x] `AddExpenseForm.svelte`: form tambah pengeluaran (`title`, `amount`, `category`, `date`, `notes`) + validasi error inline + **tanpa** kehilangan input saat API gagal.
+  - [x] `ExpenseList.svelte`: dropdown filter kategori, jumlah transaksi, tabel/list transaksi (terurut terbaru), tombol Hapus, dan empty state.
+  - [x] `ConfirmDeleteModal.svelte`: modal konfirmasi menampilkan judul, nominal (format IDR), dan tanggal sebelum hapus.
+  - [x] `ToastContainer.svelte`: daftar toast feedback.
+- [x] **3.4 Rakit halaman utama (`apps/frontend/src/routes/+page.svelte`)**
+  - [x] Muat data awal saat mount dan sinkronkan seluruh komponen dengan `expenseStore`.
+  - [x] Pastikan aplikasi tetap 100% berfungsi normal di browser biasa sebelum WebMCP diaktifkan.
 - [ ] **3.5 Tambahkan Declarative WebMCP pada `AddExpenseForm.svelte`**
   - [ ] Tambahkan `toolname="add_expense_form"` dan `tooldescription="..."` pada `<form>` (**tanpa `toolautosubmit`**).
   - [ ] Tambahkan `toolparamdescription` pada field `title`, `amount`, `category`, `date`, `notes`.
